@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbería Cocciolo — El Arte del Corte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #080808;
+  --charcoal: #141414;
+  --mid: #1E1E1E;
+  --gold: #C9981F;
+  --gold-light: #E2B84A;
+  --cream: #D8CAA8;
+  --bone: #F2EAD4;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 3.5rem;
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,152,31,0.18);
+}
+.nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.22em; color: var(--bone); }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--cream); text-decoration: none;
+  font-family: 'Oswald', sans-serif; font-size: 0.72rem;
+  letter-spacing: 0.28em; text-transform: uppercase; font-weight: 400;
+  opacity: 0.55; transition: opacity 0.2s, color 0.2s;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold-light); }
+.nav-cta {
+  background: var(--gold) !important; color: #080808 !important;
+  padding: 0.48rem 1.4rem !important; opacity: 1 !important;
+  font-weight: 600 !important; letter-spacing: 0.22em !important;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.hero-left {
+  background: var(--black);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 3.5rem 4rem;
+  position: relative; z-index: 2;
+}
+.hero-left::after {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(201,152,31,0.4) 30%, rgba(201,152,31,0.4) 70%, transparent);
+}
+.hero-eyebrow {
+  font-family: 'Oswald', sans-serif; font-size: 0.68rem;
+  letter-spacing: 0.5em; text-transform: uppercase;
+  color: var(--gold); font-weight: 300; margin-bottom: 1.6rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); opacity: 0.7; }
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.8rem, 6vw, 6.5rem);
+  line-height: 0.9; letter-spacing: 0.04em; color: var(--bone); margin-bottom: 1.4rem;
+}
+.hero-title .line-gold { color: var(--gold); display: block; }
+.hero-title .line-outline { -webkit-text-stroke: 1.5px rgba(242,234,212,0.22); color: transparent; display: block; }
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1.1rem; color: rgba(216,202,168,0.55);
+  line-height: 1.85; max-width: 360px; margin-bottom: 3rem;
+}
+.hero-actions { display: flex; flex-direction: column; gap: 0.9rem; max-width: 260px; }
+.btn-main {
+  background: var(--gold); color: #080808; padding: 1rem 0;
+  font-family: 'Oswald', sans-serif; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none;
+  text-align: center; display: block; transition: background 0.2s;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.btn-main:hover { background: var(--gold-light); }
+.btn-ghost {
+  color: var(--cream); text-decoration: none;
+  font-family: 'Oswald', sans-serif; font-size: 0.72rem;
+  letter-spacing: 0.3em; text-transform: uppercase; font-weight: 300;
+  opacity: 0.45; text-align: center; display: block;
+  border: 1px solid rgba(216,202,168,0.2); padding: 0.9rem 0;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { opacity: 0.85; border-color: rgba(216,202,168,0.45); }
+.hero-seal {
+  position: absolute; bottom: 2.5rem; left: 3.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.seal-line { width: 32px; height: 1px; background: rgba(201,152,31,0.4); }
+.seal-text {
+  font-family: 'Oswald', sans-serif; font-size: 0.6rem;
+  letter-spacing: 0.35em; text-transform: uppercase;
+  color: rgba(201,152,31,0.5); font-weight: 300;
+}
+.hero-right { position: relative; overflow: hidden; background: #0d0d0d; }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: contrast(1.05) brightness(0.92); }
+.hero-photo-grad {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8,8,8,0.55) 0%, transparent 20%, transparent 80%, rgba(8,8,8,0.3) 100%),
+    linear-gradient(to top, rgba(8,8,8,0.7) 0%, transparent 25%);
+  pointer-events: none;
+}
+.hero-name-tag { position: absolute; bottom: 2.5rem; right: 2rem; text-align: right; }
+.hero-name-tag .name { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.25em; color: rgba(242,234,212,0.5); }
+.hero-name-tag .role { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.78rem; color: rgba(201,152,31,0.6); }
+
+/* DIVIDER */
+.divider { display: flex; align-items: center; gap: 1.5rem; padding: 0 3.5rem; margin: 0.5rem 0; }
+.divider-line { flex: 1; height: 1px; background: rgba(201,152,31,0.18); }
+.divider-icon { font-family: 'Bebas Neue', sans-serif; font-size: 0.78rem; letter-spacing: 0.45em; color: rgba(201,152,31,0.5); }
+
+/* SECTIONS */
+.section { padding: 5rem 3.5rem; position: relative; z-index: 1; }
+.section-tag {
+  font-family: 'Oswald', sans-serif; font-size: 0.62rem; letter-spacing: 0.5em;
+  text-transform: uppercase; color: var(--gold); font-weight: 300;
+  display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem;
+}
+.section-tag::before { content: '▸'; font-size: 0.5rem; }
+.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4.5vw, 4rem); letter-spacing: 0.07em; color: var(--bone); line-height: 1; }
+.section-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(216,202,168,0.45); margin-top: 0.5rem; }
+
+/* TABS */
+.services-tabs { display: flex; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(201,152,31,0.18); }
+.tab-btn {
+  font-family: 'Oswald', sans-serif; font-size: 0.76rem; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(216,202,168,0.4); background: none;
+  border: none; cursor: pointer; padding: 0.9rem 2rem; position: relative;
+  transition: color 0.25s; font-weight: 400;
+}
+.tab-btn::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s;
+}
+.tab-btn.active { color: var(--gold-light); }
+.tab-btn.active::after { transform: scaleX(1); }
+.tab-btn:hover { color: var(--cream); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* SERVICIOS GRID — solo tarjetas con precio, sin fotos */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(201,152,31,0.08);
+}
+.srv-card {
+  background: var(--charcoal);
+  padding: 2.2rem 1.8rem;
+  position: relative;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+.srv-card:hover { background: #1c1c1c; }
+.srv-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--gold); transform: scaleY(0); transition: transform 0.4s; transform-origin: bottom;
+}
+.srv-card:hover::before { transform: scaleY(1); }
+.srv-icon { font-size: 1.6rem; margin-bottom: 1rem; display: block; }
+.srv-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; letter-spacing: 0.08em; color: var(--bone); margin-bottom: 0.35rem; }
+.srv-desc { font-size: 0.8rem; color: rgba(216,202,168,0.45); line-height: 1.7; font-weight: 300; margin-bottom: 1.2rem; }
+.srv-price { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em; color: var(--gold); }
+.srv-price span { font-family: 'Oswald', sans-serif; font-size: 0.6rem; color: rgba(216,202,168,0.3); letter-spacing: 0.15em; font-weight: 300; margin-left: 0.3rem; }
+
+/* NOSOTROS */
+.about-section {
+  background: var(--charcoal);
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 70vh; position: relative; z-index: 1; overflow: hidden;
+}
+.about-img-col { position: relative; overflow: hidden; background: #0d0d0d; }
+.about-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(15%) contrast(1.05); display: block; }
+.about-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 60%, var(--charcoal) 100%), linear-gradient(to top, rgba(8,8,8,0.5) 0%, transparent 30%);
+}
+.about-content-col { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3.5rem 5rem 3rem; }
+.about-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 4vw, 4rem); letter-spacing: 0.07em; color: var(--bone); line-height: 1; margin: 0.8rem 0 0.4rem; }
+.about-role { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--gold); margin-bottom: 1.8rem; }
+.about-text { font-size: 0.88rem; color: rgba(216,202,168,0.55); line-height: 1.88; font-weight: 300; margin-bottom: 1.2rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.skill-tag { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(201,152,31,0.28); padding: 0.32rem 0.8rem; font-weight: 300; }
+
+/* PROCESO */
+.process-section { padding: 5rem 3.5rem; position: relative; z-index: 1; }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(201,152,31,0.08); margin-top: 2.5rem; }
+.process-step { background: var(--charcoal); padding: 2.5rem 1.8rem; }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: rgba(201,152,31,0.12); line-height: 1; margin-bottom: 0.8rem; }
+.step-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.08em; color: var(--bone); margin-bottom: 0.5rem; }
+.step-desc { font-size: 0.8rem; color: rgba(216,202,168,0.42); line-height: 1.72; font-weight: 300; }
+
+/* TESTIMONIOS */
+.testimonials-section { padding: 5rem 3.5rem; background: var(--charcoal); position: relative; z-index: 1; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(201,152,31,0.08); margin-top: 2.5rem; }
+.t-card { background: var(--charcoal); padding: 2.2rem; }
+.t-stars { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 1.1rem; }
+.t-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(216,202,168,0.72); line-height: 1.78; margin-bottom: 1.5rem; }
+.t-author { font-family: 'Oswald', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bone); font-weight: 400; }
+.t-since { font-size: 0.62rem; color: rgba(216,202,168,0.28); margin-top: 0.2rem; }
+
+/* CTA */
+.cta-section { padding: 8rem 3.5rem; text-align: center; position: relative; z-index: 1; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(154,113,24,0.07), transparent); pointer-events: none; }
+.cta-content { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; }
+.cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: 0.06em; color: var(--bone); line-height: 0.95; margin-bottom: 1rem; }
+.cta-title span { color: var(--gold); display: block; }
+.cta-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: rgba(216,202,168,0.45); margin-bottom: 2.5rem; line-height: 1.7; }
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-outline { border: 1px solid rgba(216,202,168,0.22); color: var(--cream); padding: 0.95rem 2rem; text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; transition: border-color 0.25s, color 0.25s; display: inline-block; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+/* FOOTER */
+footer { background: #040404; border-top: 1px solid rgba(201,152,31,0.14); padding: 3rem 3.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; align-items: center; position: relative; z-index: 1; }
+.f-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.18em; color: var(--bone); }
+.f-logo span { color: var(--gold); }
+.f-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.82rem; color: rgba(216,202,168,0.3); margin-top: 0.2rem; }
+.f-center { text-align: center; }
+.f-copy { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; color: rgba(216,202,168,0.22); text-transform: uppercase; line-height: 1.8; }
+.f-right { text-align: right; }
+.f-info { font-size: 0.8rem; color: rgba(216,202,168,0.38); line-height: 1.9; font-weight: 300; }
+.f-info a { color: var(--gold-light); text-decoration: none; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.72s ease, transform 0.72s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  nav { padding: 0.9rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: 100svh; }
+  .hero-right { position: absolute; inset: 0; z-index: 0; }
+  .hero-photo { opacity: 0.2; }
+  .hero-left { position: relative; z-index: 1; padding: 7rem 1.5rem 5rem; background: transparent; }
+  .hero-left::after { display: none; }
+  .hero-name-tag { display: none; }
+  .hero-seal { left: 1.5rem; bottom: 2rem; }
+  .section { padding: 4rem 1.5rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .about-section { grid-template-columns: 1fr; }
+  .about-img-col { height: 50vh; }
+  .about-content-col { padding: 3rem 1.5rem; }
+  .process-section { padding: 4rem 1.5rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .testimonials-section { padding: 4rem 1.5rem; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .cta-section { padding: 5rem 1.5rem; }
+  footer { grid-template-columns: 1fr; text-align: center; padding: 2.5rem 1.5rem; }
+  .f-right { text-align: center; }
+  .divider { padding: 0 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">BARBERÍA <span>COCCIOLO</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">El Maestro</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#reserva" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Desde 2015 · Maestros del Corte</div>
+    <h1 class="hero-title">
+      BARBERÍA
+      <span class="line-gold">COCCIOLO</span>
+      <span class="line-outline">STYLE.</span>
+    </h1>
+    <p class="hero-tagline">
+      Técnica clásica. Estética contemporánea.<br>
+      Cada visita es una experiencia, no solo un servicio.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/XXXXXXXXXX" class="btn-main">📲 Reservar turno</a>
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+    </div>
+    <div class="hero-seal">
+      <div class="seal-line"></div>
+      <div class="seal-text">Est. 2015 · El arte del buen corte</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="img/maestro.jpg" alt="Maestro Barbero Cocciolo" class="hero-photo">
+    <div class="hero-photo-grad"></div>
+    <div class="hero-name-tag">
+      <div class="name">Cocciolo</div>
+      <div class="role">Maestro Barbero · Fundador</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-icon">✦ BARBERÍA COCCIOLO ✦</div><div class="divider-line"></div></div>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="section-header reveal">
+    <div class="section-tag">Lo que hacemos</div>
+    <h2 class="section-title">SERVICIOS</h2>
+    <p class="section-sub">Elegí tu experiencia</p>
+  </div>
+
+  <div class="services-tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('cabello',this)">✂ Cabello</button>
+    <button class="tab-btn" onclick="switchTab('barba',this)">🪒 Barba</button>
+    <button class="tab-btn" onclick="switchTab('tratamientos',this)">🧴 Tratamientos</button>
+  </div>
+
+  <!-- CABELLO -->
+  <div class="tab-panel active" id="tab-cabello">
+    <div class="services-grid">
+      <div class="srv-card reveal">
+        <span class="srv-icon">✂️</span>
+        <div class="srv-name">LOW TAPER FADE</div>
+        <p class="srv-desc">Degradado bajo con acabado limpio. Ideal para cabello liso u ondulado.</p>
+        <div class="srv-price">€18 <span>/ 40 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">✂️</span>
+        <div class="srv-name">MID TAPER</div>
+        <p class="srv-desc">Degradado medio texturizado. Versátil y moderno para todo tipo de cabello.</p>
+        <div class="srv-price">€18 <span>/ 40 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">✂️</span>
+        <div class="srv-name">HIGH FADE</div>
+        <p class="srv-desc">Degradado alto con contraste marcado. Estilo definido y atrevido.</p>
+        <div class="srv-price">€20 <span>/ 40 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">✂️</span>
+        <div class="srv-name">CORTE CLÁSICO</div>
+        <p class="srv-desc">Tijera y máquina. Definición natural, atemporal, sin perder la forma.</p>
+        <div class="srv-price">€15 <span>/ 35 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">✂️</span>
+        <div class="srv-name">UNDERCUT</div>
+        <p class="srv-desc">Laterales afeitados, tope con textura o volumen. Contraste y carácter.</p>
+        <div class="srv-price">€20 <span>/ 40 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">✂️</span>
+        <div class="srv-name">POMPADOUR</div>
+        <p class="srv-desc">Volumen hacia arriba y atrás. El corte que nunca pasa de moda.</p>
+        <div class="srv-price">€22 <span>/ 45 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARBA -->
+  <div class="tab-panel" id="tab-barba">
+    <div class="services-grid">
+      <div class="srv-card reveal">
+        <span class="srv-icon">🪒</span>
+        <div class="srv-name">AFEITADO NAVAJA</div>
+        <p class="srv-desc">Toalla caliente, espuma artesanal y navaja de filo impecable.</p>
+        <div class="srv-price">€15 <span>/ 30 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">✂️</span>
+        <div class="srv-name">RECORTE & PERFILADO</div>
+        <p class="srv-desc">Líneas perfectas y bordes definidos. Tu barba siempre lista.</p>
+        <div class="srv-price">€10 <span>/ 20 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">💈</span>
+        <div class="srv-name">CORTE + BARBA</div>
+        <p class="srv-desc">El combo completo. Imagen de cabeza a cuello.</p>
+        <div class="srv-price">€28 <span>/ 60 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">🧖</span>
+        <div class="srv-name">BARBA + HIDRATACIÓN</div>
+        <p class="srv-desc">Recorte completo más tratamiento hidratante para piel y vello.</p>
+        <div class="srv-price">€18 <span>/ 35 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRATAMIENTOS -->
+  <div class="tab-panel" id="tab-tratamientos">
+    <div class="services-grid">
+      <div class="srv-card reveal">
+        <span class="srv-icon">🧴</span>
+        <div class="srv-name">HIDRATACIÓN PROFUNDA</div>
+        <p class="srv-desc">Mascarilla nutritiva para cabello seco o dañado.</p>
+        <div class="srv-price">desde €22</div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">💆</span>
+        <div class="srv-name">MASAJE CAPILAR</div>
+        <p class="srv-desc">Aceites esenciales. Relaja y activa la circulación.</p>
+        <div class="srv-price">€12 <span>/ 15 min</span></div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">🎨</span>
+        <div class="srv-name">COLOR & MECHAS</div>
+        <p class="srv-desc">Color directo o mechas técnicas con producto de primera.</p>
+        <div class="srv-price">desde €35</div>
+      </div>
+      <div class="srv-card reveal">
+        <span class="srv-icon">👑</span>
+        <div class="srv-name">EXPERIENCIA PREMIUM</div>
+        <p class="srv-desc">Corte + barba + masaje + hidratación. El servicio completo.</p>
+        <div class="srv-price">€55 <span>/ 90 min</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-icon">✦</div><div class="divider-line"></div></div>
+
+<!-- NOSOTROS -->
+<section class="about-section" id="nosotros">
+  <div class="about-img-col">
+    <img src="img/maestro.jpg" alt="Maestro Barbero Cocciolo" class="about-img">
+    <div class="about-img-overlay"></div>
+  </div>
+  <div class="about-content-col reveal">
+    <div class="section-tag">El hombre detrás del corte</div>
+    <h2 class="about-name">COCCIOLO</h2>
+    <div class="about-role">Fundador · Maestro Barbero</div>
+    <p class="about-text">Con más de 9 años perfeccionando el oficio, cada cliente que se sienta en mi silla recibe atención personalizada, técnica aprendida con maestros del oficio y un ojo para el estilo que no se enseña en ningún curso.</p>
+    <p class="about-text">Barbería Cocciolo nació de una convicción simple: que un buen corte cambia cómo te ves — y cómo te sentís.</p>
+    <div class="skill-tags">
+      <span class="skill-tag">Fade & Degradado</span>
+      <span class="skill-tag">Navaja Clásica</span>
+      <span class="skill-tag">Texturizado</span>
+      <span class="skill-tag">Color</span>
+      <span class="skill-tag">Barba Técnica</span>
+      <span class="skill-tag">Tratamientos</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process-section" id="proceso">
+  <div class="section-header reveal">
+    <div class="section-tag">Sin vueltas</div>
+    <h2 class="section-title">TU VISITA EN 4 PASOS</h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">RESERVÁS</div>
+      <p class="step-desc">Por WhatsApp o llamada. Sin apps ni complicaciones.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">LLEGÁS</div>
+      <p class="step-desc">Puntualidad que respetamos y esperamos. Tu hora es tu hora.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">CONSULTAMOS</div>
+      <p class="step-desc">Antes de empezar, hablamos. Tu visión más nuestra experiencia.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">SALÍS DIFERENTE</div>
+      <p class="step-desc">Con la confianza que da verse bien de verdad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials-section">
+  <div class="section-header reveal" style="text-align:center;">
+    <div class="section-tag" style="justify-content:center;">Lo que dicen</div>
+    <h2 class="section-title">CLIENTES QUE VUELVEN</h2>
+    <p class="section-sub">La mejor publicidad la hacen ellos</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Llevo 4 años yendo a Cocciolo y no me muevo. Calidad real, sin vueltas."</p>
+      <div class="t-author">Martín R.</div><div class="t-since">Cliente desde 2021</div>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"El afeitado con navaja vale completamente el viaje. Atención impecable de principio a fin."</p>
+      <div class="t-author">Diego P.</div><div class="t-since">Cliente desde 2022</div>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Fui con foto de referencia y el resultado superó lo que pedí. Ya reservé para el próximo mes."</p>
+      <div class="t-author">Sebastián M.</div><div class="t-since">Cliente desde 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="reserva">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">¿LISTO PARA<span>EL CAMBIO?</span></h2>
+    <p class="cta-sub">Reservá tu turno hoy.<br>Tu imagen, sin excusas.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/XXXXXXXXXX" class="btn-main">📲 Reservar por WhatsApp</a>
+      <a href="tel:+XXXXXXXXXX" class="btn-outline">☎ Llamar al local</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-logo">BARBERÍA <span>COCCIOLO</span></div>
+    <div class="f-sub">El oficio de verse bien</div>
+  </div>
+  <div class="f-center">
+    <div class="f-copy">© 2025 Barbería Cocciolo<br>Todos los derechos reservados</div>
+  </div>
+  <div class="f-right">
+    <div class="f-info">
+      📍 Dirección del local<br>
+      🕐 Lun–Sáb: 9:00 – 20:00<br>
+      <a href="https://wa.me/XXXXXXXXXX">WhatsApp</a> · <a href="tel:+XXXXXXXXXX">Teléfono</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 60 ? 'rgba(201,152,31,0.4)' : 'rgba(201,152,31,0.18)';
+});
+</script>
+</body>
+</html>
